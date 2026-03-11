@@ -26,4 +26,27 @@ public class Anagrams {
         Arrays.sort(chars);
         return new String(chars);
     }
+
+    public static void readAndCountWords(String filname) {
+        try (BufferedReader reader = new BufferedReader(
+                new InputStreamReader(new FileInputStream(filename), "ISO-8859-1"))){
+
+            String line;
+            while((line = reader.readLine()) != null){
+                //split line into words
+                String[] words = line.split("\\s+");
+
+                for (String w : words){
+                    //clean each word
+                    String cleaned = cleanWord(w);
+                    if (!cleaned.isEmpty()){
+                        //count word frequency
+                        wordCount.put(cleaned, wordCount.getOrDefault(cleaned, 0) + 1);
+                    }
+                }
+            }
+        }catch (IOException e){
+            System.out.println("Error reading file: " + e.getMessage());
+        }
+    }
 }
