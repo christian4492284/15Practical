@@ -20,4 +20,10 @@ public class Anagrams {
         return cleaned.toLowerCase();
 
     }
+
+    public static String createSignature(String word) {
+        char [] chars = word.toCharArray();
+        Arrays.sort(chars);
+        return new String(chars);
+    }
 }
