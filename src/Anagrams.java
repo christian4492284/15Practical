@@ -190,6 +190,8 @@ public class Anagrams {
 
         //Generate LaTeX output
         createLatexOutput();
+// trt to create pdf
+        generatePdf();
 
         //Clean up temporary files
         cleanupTempFiles();
