@@ -57,5 +57,25 @@ public class Anagrams {
         }
 
     }
+    //creted the get true anagram that filter groups to only those with >1 unique word
+    public static Map<String, List<String>> getTrueAnagrams(){
+        Map<String, List<String>> trueAnagrams = new HashMap<>();
+
+        for (Map.Entry<String, List<String>> entry : anagramsGroups.entrySet()){
+            List<String> words = entry.getValue();
+            //remove duplicates
+            Set<String> uniqueWords = new HashSet<>(words);
+
+            if (uniqueWords.size() > 1){
+                List<String> sortedWords = new ArrayList<>(uniqueWords);
+                Collections.sort(sortedWords);
+                trueAnagrams.put(entry.getKey(), sortedWords);
+            }
+        }
+
+        return trueAnagrams;
+
+
+    }
 
 }
