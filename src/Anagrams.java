@@ -99,4 +99,46 @@ public class Anagrams {
         }
     }
 
+    //generate latex output
+    public static void createLatexOutput(){
+        try {
+            // Read the anagrams file
+            List<String> lines = new ArrayList<>();
+            try (BufferedReader reader = new BufferedReader(new FileReader("anagrams"))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    lines.add(line);
+                }
+            }
+
+            // Sort lines alphabetically
+            Collections.sort(lines);
+
+            // Create latex directory
+            new File("latex").mkdir();
+
+            // Write LaTeX file with letter headings
+            try (BufferedWriter writer = new BufferedWriter(new FileWriter("latex/theAnagrams.tex"))) {
+                char currentLetter = ' ';
+
+                for (String lemma : lines) {
+                    if (!lemma.isEmpty()) {
+                        char initial = lemma.charAt(0);
+
+                        // Add section heading when letter changes
+                        if (initial != currentLetter) {
+                            currentLetter = initial;
+                            writer.write("\n\\vspace{14pt}\n");
+                            writer.write("\\noindent\\textbf{\\Large " +
+                                    Character.toUpperCase(initial) + "}\\\\*[+12pt]\n");
+                        }
+                        writer.write(lemma + "\n");
+                    }
+                }
+            }
+        } catch (IOException e) {
+            System.out.println("Error creating LaTeX: " + e.getMessage());
+        }
+    }
+
 }
