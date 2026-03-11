@@ -74,8 +74,29 @@ public class Anagrams {
         }
 
         return trueAnagrams;
+    }
+    public static void writeAnagramsFIle(Map<String, List<String>> trueAnagrams){
 
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter("anagrams"))) {
+            for (Map.Entry<String, List<String>> entry : trueAnagrams.entrySet()) {
+                List<String> sortedWords = entry.getValue();
 
+                // Write original order
+                String anagramlist = String.join(" ", sortedWords);
+                writer.write(anagramlist + " \\\\\n");
+
+                // Generate and write rotations
+                for (int i = 1; i < sortedWords.size(); i++) {
+                    List<String> rotated = new ArrayList<>();
+
+                    for (int j = i; j < sortedWords.size(); j++) rotated.add(sortedWords.get(j));
+                    for (int j = 0; j < i; j++) rotated.add(sortedWords.get(j));
+                    writer.write(String.join(" ", rotated) + " \\\\\n");
+                }
+            }
+        } catch (IOException e) {
+            System.out.println("Error writing anagrams file: " + e.getMessage());
+        }
     }
 
 }
