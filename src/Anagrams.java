@@ -49,4 +49,13 @@ public class Anagrams {
             System.out.println("Error reading file: " + e.getMessage());
         }
     }
+//  Build anagram groups
+    public static void buildAnagramGroups(){
+        for (String word : wordCount.keySet()) {
+            String signature = createSignature(word);
+            anagramsGroups.computeIfAbsent(signature, k -> new ArrayList<>()).add(word);
+        }
+
+    }
+
 }
