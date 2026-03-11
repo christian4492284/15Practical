@@ -149,17 +149,6 @@ public class Anagrams {
         }
     }
 
-    private static void generatePdf() {
-        try {
-            System.out.println("Generating PDF...");
-            Process process = Runtime.getRuntime().exec("pdflatex -output-directory=latex latex/theAnagrams.tex");
-            process.waitFor();
-            System.out.println("PDF created: latex/theAnagrams.pdf");
-        } catch (Exception e) {
-            System.out.println("Could not generate PDF: " + e.getMessage());
-            System.out.println("LaTeX file is still available at latex/theAnagrams.tex");
-        }
-    }
 
     //main method
     public static void main(String[] args){
@@ -190,8 +179,7 @@ public class Anagrams {
 
         //Generate LaTeX output
         createLatexOutput();
-// trt to create pdf
-        generatePdf();
+
 
         //Clean up temporary files
         cleanupTempFiles();
