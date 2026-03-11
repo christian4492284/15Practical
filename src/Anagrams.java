@@ -27,7 +27,7 @@ public class Anagrams {
         return new String(chars);
     }
 
-    public static void readAndCountWords(String filname) {
+    public static void readAndCountWords(String filename) {
         try (BufferedReader reader = new BufferedReader(
                 new InputStreamReader(new FileInputStream(filename), "ISO-8859-1"))){
 
@@ -147,6 +147,43 @@ public class Anagrams {
         if (anaggramsFile.exists()) {
             anaggramsFile.delete();
         }
+    }
+
+    //main method
+    public static void main(String[] args){
+        String filename = "joyce1922_ulysses.text";
+        if (args.length == 1){
+            filename = args[0];
+        }
+
+        File file = new File(filename);
+        if (!file.exists()){
+            System.out.println("Error: File '" + filename + "' not found!");
+            return;
+        }
+
+        System.out.println("Processing file: " + filename);
+
+        //read and count words
+        readAndCountWords(filename);
+
+        //build anagram groups
+        buildAnagramGroups();
+
+        //get true anagrams
+        Map<String, List <String>> trueAnagrams = getTrueAnagrams();
+
+        //Write anagrams file with rotations
+        writeAnagramsFIle(trueAnagrams);
+
+        //Generate LaTeX output
+        createLatexOutput();
+
+        //Clean up temporary files
+        cleanupTempFiles();
+
+        System.out.println("Anagram file successfully created");
+
     }
 
 }
