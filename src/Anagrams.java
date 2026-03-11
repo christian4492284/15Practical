@@ -141,4 +141,12 @@ public class Anagrams {
         }
     }
 
+    //clean up temp files
+    public static void cleanupTempFiles(){
+        File anaggramsFile = new File("anagrams");
+        if (anaggramsFile.exists()) {
+            anaggramsFile.delete();
+        }
+    }
+
 }
